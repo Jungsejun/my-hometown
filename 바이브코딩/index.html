@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>창업가 정세준 - 개인 프로필</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Brand Customization Panel -->
+    <style id="brand-colors"></style>
+</head>
+<body>
+    <!-- Interactive Elements -->
+    <canvas id="color-extractor" style="display: none;"></canvas>
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="drawing-canvas"></canvas>
+    
+    <!-- Peace Minus One Full Screen Background -->
+    <div class="peaceminusone-background"></div>
+    
+    <!-- Peace Minus One Animated Logo -->
+    <div id="peaceminusone-logo">
+        <div class="daisy-center"></div>
+        <div class="petal petal-1"></div>
+        <div class="petal petal-2"></div>
+        <div class="petal petal-3"></div>
+        <div class="petal petal-4"></div>
+        <div class="petal petal-5"></div>
+        <div class="petal petal-6"></div>
+        <div class="petal petal-7"></div>
+        <div class="petal petal-8 falling-petal"></div>
+        <div class="petal petal-9"></div>
+        <div class="petal petal-10"></div>
+        <div class="petal petal-11"></div>
+        <div class="petal petal-12"></div>
+    </div>
+    
+    <!-- Peace Minus One Text -->
+    <div class="peaceminusone-text">
+        PEACEMINUSONE<br>
+        <small style="font-size: 0.8em; opacity: 0.7;">평화에서 하나를 빼다</small>
+    </div>
+    
+    <img id="brand-logo" src="gd.jpg" style="display: none;" crossorigin="anonymous"
+         onload="extractBrandColors(this)">
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">정세준</div>
+            <ul class="nav-menu">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#about">소개</a></li>
+                <li><a href="#experience">경험</a></li>
+                <li><a href="#projects">프로젝트</a></li>
+                <li><a href="#challenges">도전 목표</a></li>
+                <li><a href="#contact">연락처</a></li>
+                <li><button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 헤더 -->
+    <section id="home" class="hero">
+        <div class="brand-watermark"></div>
+        <div class="brand-pattern"></div>
+        
+        <!-- GD/Peace Minus One Elements -->
+        <div class="gd-element gd-medium" style="top: 5%; left: 5%; animation: gdBreathing 8s ease-in-out infinite;"></div>
+        <div class="gd-element gd-large" style="top: 15%; right: 5%; animation: gdCreative 12s ease-in-out infinite;"></div>
+        <div class="gd-element gd-signature" style="top: 60%; left: 50%; transform: translateX(-50%); animation: gdSignature 15s ease-in-out infinite;"></div>
+        <div class="gd-element gd-small" style="bottom: 10%; left: 10%; animation: gdBreathing 6s ease-in-out infinite reverse;"></div>
+        <div class="gd-element gd-medium" style="bottom: 15%; right: 20%; animation: gdCreative 10s ease-in-out infinite;"></div>
+        
+        <!-- Floating Daisies (keeping some for balance) -->
+        <div class="daisy-decoration daisy-small" style="top: 30%; left: 90%; animation: daisyPulse 8s ease-in-out infinite;"></div>
+        <div class="daisy-decoration daisy-medium" style="bottom: 25%; right: 8%; animation: gentleFloat 7s ease-in-out infinite;"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="greeting">안녕하세요! 👋</span>
+                    <span class="name typing-text" data-text="창업가 정세준"></span>
+                </h1>
+                <p class="hero-subtitle">
+                    연세대학교 간호학과 22학번<br>
+                    세상에 선한 영향력을 끼치는 창업가입니다
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">22학번</span>
+                        <span class="stat-label">연세대 간호학과</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">Insiders</span>
+                        <span class="stat-label">연고대 연합 실전창업학회</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number counter" data-target="100">0</span>
+                        <span class="stat-label">열정 지수</span>
+                    </div>
+                </div>
+                
+                <!-- Interactive Heart -->
+                <div class="interactive-heart">
+                    <i class="fas fa-heart heart-icon"></i>
+                    <span class="heart-count">0</span>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">
+                        <i class="fas fa-user"></i>&nbsp;&nbsp;프로필 보기
+                    </a>
+                    <a href="#projects" class="btn btn-secondary">
+                        <i class="fas fa-rocket"></i>&nbsp;&nbsp;프로젝트
+                    </a>
+                    <a href="https://instagram.com/nujesj" target="_blank" class="btn btn-instagram">
+                        <i class="fab fa-instagram"></i>&nbsp;&nbsp;Instagram
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="profile-image">
+                    <img src="sejun.jpg" alt="정세준 프로필 사진">
+                    <div class="image-border"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 자기소개 -->
+    <section id="about" class="about fade-in">
+        <!-- GD Elements in About Section -->
+        <div class="gd-element gd-medium" style="top: 8%; right: 12%; animation: gdBreathing 9s ease-in-out infinite;"></div>
+        <div class="gd-element gd-small" style="bottom: 5%; left: 15%; animation: gdCreative 7s ease-in-out infinite;"></div>
+        <div class="daisy-decoration daisy-small" style="top: 40%; left: 95%; animation: daisyPulse 8s ease-in-out infinite;"></div>
+        
+        <div class="container">
+            <h2 class="section-title">About Me 👋</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>세상에 선한 영향력을 끼치고 싶은 22학번</h3>
+                    <p>안녕하세요! 연세대학교 간호학과 22학번 정세준입니다. 
+                    간호학을 전공하며 사람을 돌보는 마음을 배우고 있고, 
+                    앞으로 유통·물류, 서브컬처, 스마트스토어 위탁판매 등 다양한 분야에서 
+                    세상에 선한 영향력을 끼치는 사람이 되고 싶습니다.</p>
+                    
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>전공</h4>
+                                <p>연세대학교 간호학과 22학번</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>관심분야</h4>
+                                <p>유통·물류, 서브컬처, 스마트스토어</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>소속</h4>
+                                <p>Insiders 연고대 연합 실전창업학회</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4>좋아하는 인물</h4>
+                                <p>홍철이형 🎭 (좋아 가는거야!)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="personality-card">
+                        <h4>나의 성격</h4>
+                        <div class="personality-tags">
+                            <span class="tag">선한 영향력</span>
+                            <span class="tag">도전적</span>
+                            <span class="tag">창의적</span>
+                            <span class="tag">따뜻한</span>
+                            <span class="tag">성실한</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 학력/경험 -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Experience & Education 📚</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>연세대학교 간호학과 입학</h3>
+                        <span class="timeline-date">2022 - 현재</span>
+                        <p>22학번으로 입학하여 체계적인 의료 지식과 인간에 대한 깊은 이해를 배우며, 
+                        세상에 선한 영향력을 끼치는 방법을 모색하고 있습니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>대한민국 공군 복무</h3>
+                        <span class="timeline-date">2023.04 - 2025.01</span>
+                        <p>대한민국 공군에서 성실히 국방의 의무를 수행하며 
+                        리더십과 책임감을 기르는 소중한 경험을 쌓았습니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Insiders 연고대 연합 실전창업학회</h3>
+                        <span class="timeline-date">2025 - 현재</span>
+                        <p>전역 후 연세대·고려대 연합 실전창업학회인 Insiders에 참여하여 
+                        양 대학의 우수한 인재들과 네트워킹하며 실전 창업 경험을 쌓고 있습니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>다양한 분야 탐구</h3>
+                        <span class="timeline-date">2025 - 현재</span>
+                        <p>유통·물류, 서브컬처, 스마트스토어 위탁판매 등 
+                        다양한 분야를 탐구하며 선한 영향력을 끼칠 수 있는 방법을 연구하고 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트/포트폴리오 -->
+    <section id="projects" class="projects fade-in">
+        <!-- GD Elements in Projects Section -->
+        <div class="gd-element gd-large" style="top: 10%; left: 8%; animation: gdCreative 11s ease-in-out infinite;"></div>
+        <div class="gd-element gd-medium" style="bottom: 12%; right: 15%; animation: gdBreathing 8s ease-in-out infinite;"></div>
+        <div class="gd-element gd-signature" style="top: 50%; right: 5%; animation: gdSignature 18s ease-in-out infinite;"></div>
+        <div class="daisy-decoration daisy-small" style="top: 25%; left: 92%; animation: daisyPulse 9s ease-in-out infinite;"></div>
+        
+        <div class="container">
+            <h2 class="section-title">Projects & Portfolio 🚀</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>유통·물류 혁신</h3>
+                    <p>효율적이고 지속가능한 유통·물류 시스템을 통해 
+                    사회에 선한 영향력을 끼치는 비즈니스 모델을 연구하고 있습니다.</p>
+                    <div class="project-tags">
+                        <span class="tag">유통·물류</span>
+                        <span class="tag">지속가능성</span>
+                        <span class="tag">선한영향력</span>
+                    </div>
+                    <div class="star-rating">
+                        <span class="stars">★★★★★</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Insiders 실전창업 프로젝트</h3>
+                    <p>연고대 연합 실전창업학회에서 진행하는 창업 프로젝트와 
+                    양 대학 우수 인재들과의 네트워킹을 통해 실전 경험을 쌓고 있습니다.</p>
+                    <div class="project-tags">
+                        <span class="tag">실전창업</span>
+                        <span class="tag">연고대연합</span>
+                        <span class="tag">네트워킹</span>
+                    </div>
+                    <div class="star-rating">
+                        <span class="stars">★★★★★</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>스마트스토어 위탁판매</h3>
+                    <p>서브컬처와 다양한 상품을 활용한 스마트스토어 위탁판매를 통해 
+                    새로운 비즈니스 기회를 탐색하고 있습니다.</p>
+                    <div class="project-tags">
+                        <span class="tag">서브컬처</span>
+                        <span class="tag">스마트스토어</span>
+                        <span class="tag">위탁판매</span>
+                    </div>
+                    <div class="star-rating">
+                        <span class="stars">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 명함 섹션 -->
+    <section class="business-card">
+        <div class="container">
+            <h2 class="section-title">Digital Business Card 💼</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <h3>정세준</h3>
+                            <p>Jung Se Jun</p>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-title">창업가 | Entrepreneur</p>
+                            <p class="card-subtitle">연세대학교 간호학과 22학번</p>
+                            <p class="card-subtitle">Insiders 연고대 연합 실전창업학회</p>
+                        </div>
+                        <div class="card-footer">
+                            <p>세상에 선한 영향력을 끼치는</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 도전 목표 섹션 -->
+    <section id="challenges" class="challenges fade-in">
+        <div class="container">
+            <h2>🎯 나의 도전 목표</h2>
+            <div class="challenge-container">
+                <div class="challenge-input-section">
+                    <div class="input-group">
+                        <input type="text" id="challenge-input" placeholder="새로운 챌린지를 입력하세요..." maxlength="100">
+                        <button id="add-challenge-btn" class="btn add-btn">
+                            <i class="fas fa-plus"></i> 추가
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="challenge-list-section">
+                    <h3>📋 나의 챌린지 목록</h3>
+                    <ul id="challenge-list" class="challenge-list">
+                        <!-- 기본 챌린지들이 여기에 추가됩니다 -->
+                    </ul>
+                </div>
+                
+                <div class="challenge-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-challenges">0</div>
+                        <div class="stat-label">총 챌린지</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completed-challenges">0</div>
+                        <div class="stat-label">완료</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="progress-percentage">0%</div>
+                        <div class="stat-label">진행률</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact" class="contact fade-in">
+        <!-- GD Elements in Contact Section -->
+        <div class="gd-element gd-medium" style="top: 15%; left: 5%; animation: gdBreathing 10s ease-in-out infinite;"></div>
+        <div class="gd-element gd-large" style="bottom: 20%; right: 8%; animation: gdCreative 12s ease-in-out infinite;"></div>
+        <div class="daisy-decoration daisy-small" style="top: 60%; right: 85%; animation: daisyPulse 8s ease-in-out infinite;"></div>
+        
+        <div class="container">
+            <h2 class="section-title">Contact Me 📞</h2>
+            <div class="contact-content">
+                <div class="contact-text">
+                    <h3>함께 선한 영향력을 만들어가요!</h3>
+                    <p>유통·물류, 서브컬처, 스마트스토어 위탁판매, 그리고 세상을 더 좋게 만드는 일에 관심이 있으시다면 
+                    언제든 연락해주세요. 함께 의미있는 변화를 만들어 나가요! 🌟</p>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>이메일</h4>
+                            <a href="mailto:wjdtpwns0928@gmail.com">wjdtpwns0928@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <h4>학교</h4>
+                            <p>연세대학교 간호학과 22학번</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>학회</h4>
+                            <p>Insiders 연고대 연합 실전창업학회</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h4>Instagram</h4>
+                            <a href="https://instagram.com/nujesj" target="_blank">@nujesj</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>전화번호</h4>
+                            <a href="tel:010-9529-7423">010-9529-7423</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 정세준 - 창업가의 여정이 시작됩니다! ✨</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
